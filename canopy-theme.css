@@ -1,0 +1,46 @@
+:root {
+  color-scheme:light;
+  --bg:#f6f7ef; --panel:#fffef9; --line:#d8e1d3; --text:#193f34;
+  --muted:#50695b; --cyan:#255d44; --amber:#97471e;
+}
+body {background:var(--bg);color:var(--text)}
+body .topbar {padding:8px max(3vw,16px);gap:18px;justify-content:space-between;background:white;color:var(--text);border-bottom:1px solid var(--line)}
+.topbar b {margin:0;color:#194637}.topbar i {border-radius:50%;background:#164435;color:#c1de7c;padding:4px 9px}
+.station-nav {position:static;display:flex;align-items:center;width:auto;padding:0;border:0;background:white;gap:clamp(3px,1.15vw,18px)}
+.station-nav a,.station-nav button {display:block;width:auto;padding:11px 6px;background:none;color:#425e50;border:0;border-bottom:3px solid transparent;white-space:nowrap;font-size:15px}
+.station-nav span {display:none}.station-nav a:hover,.station-nav button:hover,.station-nav a[aria-current=location] {color:#164a31;background:#f2f7eb;border-bottom-color:#508b50}
+.topbar .connection {margin:0}.topbar #mode {background:#eaf1dc;color:#285632;border:0}
+main#station {max-width:1640px;margin:auto;padding:22px clamp(14px,3vw,46px) 48px}
+header.canopy-hero {min-height:clamp(156px,15vw,220px);padding:clamp(20px,2.7vw,42px);border:0;border-radius:20px;box-shadow:none;color:white;background:#143d33 linear-gradient(90deg,#143d33 5%,#143d33 43%,transparent 73%);background-image:linear-gradient(90deg,#143d33 4%,#143d33 43%,transparent 75%),url("canopy-station.jpg");background-position:center,right center;background-size:cover,75% auto;background-repeat:no-repeat}
+.canopy-hero small {color:#c1df91}.canopy-hero h1 {font-size:clamp(29px,3.3vw,52px);margin:5px 0}.canopy-hero p {margin:0;color:#e5eee1}
+.instruments {margin-top:13px;display:grid;grid-template-columns:.63fr 1fr 1.4fr 1.1fr;align-items:center;gap:0;padding:12px 4px;background:#e8eee3;border-radius:13px}
+.strip-heading,.instruments>section {padding:3px 16px}.strip-heading time {display:block;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.instruments .telemetry,.instruments .zone-panel {margin:0;background:transparent;border:0;border-left:1px solid #c8d7c7;border-radius:0}
+.instruments h2 {font-size:16px}.telemetry #gasval,.telemetry #pirval {font-size:19px;color:#20503d}
+.instruments .telemetry svg {height:12px!important}.instruments small {letter-spacing:0}
+#zone-switch button {font-size:16px}.instruments #zone-switch {margin-top:4px}
+section,dialog,.station-tools,#fieldbook,section.log {border-radius:16px}
+.bulletin,#station-activity {background:#eaf2e7;border-color:#c8d9c8;color:#214e39;border-radius:10px}.bulletin.alert {background:#f9e8ce;color:#78421b;border-color:#d9ba8d}
+.scene-library {background:none;border:0;padding:0;margin:22px 0}.scene-library h2 {margin:0 0 12px;font-size:clamp(23px,2vw,31px)}
+#scene-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#scene-cards article {display:grid;grid-template-columns:1fr auto;align-items:center;overflow:hidden;background:#fbe0d6;border:1px solid var(--line);border-radius:16px}
+#scene-cards article:nth-child(2){background:#fde8d3}#scene-cards article:nth-child(3){background:#e1edc7}#scene-cards article:nth-child(4){background:#f7eac2}#scene-cards article:nth-child(5){background:#f5dcd3}#scene-cards article:nth-child(6){background:#dbece1}
+#scene-cards h3 {padding:14px 0 14px 20px;margin:0;font-size:clamp(19px,1.6vw,26px)}
+#scene-cards img {width:clamp(66px,7.2vw,108px);aspect-ratio:1;border-radius:50%;object-fit:cover;margin:12px 18px 12px 6px}
+#scene-cards footer {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fffef9;padding:9px 15px;color:var(--muted);font-size:14px}
+#scene-cards button,#scene-shutter,#actions>button:first-of-type,#zone-switch [aria-pressed=true] {background:#214f3c;color:white;border:0;border-radius:20px}
+#scene-cards button {padding:6px 20px}
+button,input,select,textarea,.sounds button,.plant button,.species-review button {color:var(--text);background:#f3f7ed;border-color:#bdccba}
+#camera-idle span {color:white}.species-review,.row[aria-current=true],#scene-picker {background:#eef3e7}
+.panel-heading {padding:14px 16px}#fieldbook header{border:0}.workspace {gap:16px}
+@media(max-width:900px){
+  body .topbar {flex-wrap:wrap;gap:2px 12px}.topbar b {width:auto}.station-nav {order:3;width:100%;justify-content:space-between;gap:0;overflow:auto}
+  .station-nav a,.station-nav button {padding:8px 6px}.instruments {grid-template-columns:1fr 1fr;gap:8px}.instruments .zone-panel {grid-column:auto;display:block}
+}
+@media(max-width:650px){
+  main#station {padding:12px}.station-nav a,.station-nav button {font-size:13px;padding:9px 4px}
+  header.canopy-hero {background-size:cover,auto 100%;background-image:linear-gradient(90deg,#143d33 10%,#143d33e8 46%,#143d3330 87%),url("canopy-station.jpg")}
+  .canopy-hero p {max-width:66%;font-size:13px}.instruments>section,.strip-heading {padding:4px 9px}
+  #scene-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#scene-cards h3 {font-size:17px;padding-left:10px}#scene-cards img {width:48px;margin:12px 6px}
+  #scene-cards footer {padding:6px;font-size:12px}#scene-cards button {font-size:13px;padding:5px 9px}.workspace {grid-template-columns:minmax(0,1fr)}
+}
